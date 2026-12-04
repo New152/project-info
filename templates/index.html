@@ -773,20 +773,11 @@
       }).catch(useProxy);
     }
 
-    let proxyAttempted = false;
     function useProxy() {
-      if (proxyAttempted) return;
-      proxyAttempted = true;
-      if (hls) { hls.destroy(); hls = null; }
-      if (!s.stationuuid) {
-        showToast('Identifiant de station introuvable');
-        stopRadio();
-        return;
-      }
-      const proxyUrl = `/api/proxy?id=${encodeURIComponent(s.stationuuid)}`;
+      const proxyUrl = `/api/proxy?url=${encodeURIComponent(url)}`;
       audio.src = proxyUrl;
       audio.play().then(() => {
-        document.getElementById('nowSub').textContent = `${place} · RELAIS PROXY`;
+        document.getElementById('nowSub').textContent = `${place} · ${freq} · RELAIS PROXY`;
       }).catch(() => {
         showToast('Station temporairement hors ligne');
         stopRadio();
