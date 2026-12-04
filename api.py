@@ -1,40 +1,38 @@
-impor requests
-ase url "https://do1,api,radio browser,info/json"
-headers{user-argent";"radiomap/1,0
-def cherher stations( terme,limites 20):
-    """cherche des stations par nom ,genre ou pays"""
+import requests
+Base-url "https://do1.api.radio-browser.info/json"
+headers{"user-argent";"radiomap/1.0"
+def cherher stations( terme,limites=20):
     try:
-        url =f"{base-URL}/stations/search"
-        param {
+        url =f"{Base-URL}/stations/search"
+        param={
             "name":terme,
             "limit":limite,
             "order":"clickcount",
-            "reverso":"true",
+            "reverse":"true",
+            "hidebroken":"true"
         }
         reponse=requests.get(url,params=params,headers HEADERS,timeout 10)
-        if reponse.status.code==200:
+        if reponse.status-code==200:
             return reponse.json()
             return[]
-            except requests.expectations.requestexceptation:
+            except requests.expectations.requestExceptation:
                 return[]
 def stations-par-pays(pays,limite=20):
-    """reupere les stations dun pays donnè,"""
     try:
         url=f"{base-URL}/statons/bycountry/{pays} " 
         params={
             "limit":limite,
-            "order":"clickcout",
+            "order":"clickcount",
             "reverse":"true"
-            "hidebroken";"true"
+            "hidebroken:"true"
         }
         reponse=requests.get(url,params=params,headers=HEADERS,timeout=10)
         if reponse.status-code==200:
             return reponse.json()
             return[]
-    except request.exceptations.requestExceptation:
+    except request.exceptations.RequestExceptation:
         return[]
 def top stations(limite=20):
-    """retourne les stations les plus ecoutees dans le monde,"""
     try:
         url=f"{base-URL}/stations/topclick/{limite}"
         reponse=requests.get(url,headers=HEADERS,timeout=10)
@@ -44,7 +42,6 @@ def top stations(limite=20):
     except requests.expectations.requestExpectations:
         return[]
 def liste-pays():
-    """retourne la liste des pays disponiles(avec au moins 5 stations),"""
     try:
         url=f"{base-URL}/countries"
         reponse=requests.get(url,headers=HEADERS,timeout=10)
