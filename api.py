@@ -1,4 +1,4 @@
-impor requests
+import requests
 ase url "https://do1,api,radio browser,info/json"
 headers{user-argent";"radiomap/1,0
 def cherher stations( terme,limites 20):
