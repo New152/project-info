@@ -1,55 +1,58 @@
 import requests
-Base-url "https://do1.api.radio-browser.info/json"
-headers{"user-argent";"radiomap/1.0"
-def cherher stations( terme,limites=20):
+base_URL="https://de1.api.radio-browser.info/json"
+HEADERS={"User-Argent":"radiomap/1.0"}
+def chercher_stations( terme,limites=20):
     try:
-        url =f"{Base-URL}/stations/search"
-        param={
+        url =f"{Base_URL}/stations/search"
+        params={
             "name":terme,
             "limit":limite,
             "order":"clickcount",
             "reverse":"true",
             "hidebroken":"true"
         }
-        reponse=requests.get(url,params=params,headers HEADERS,timeout 10)
-        if reponse.status-code==200:
+        reponse=requests.get(url,params=params,headers=HEADERS,timeout=10)
+        if reponse.status_code==200:
             return reponse.json()
             return[]
-            except requests.expectations.requestExceptation:
+            except requests.exceptions.RequestException:
                 return[]
-def stations-par-pays(pays,limite=20):
+def stations_par_pays(pays,limite=20):
     try:
-        url=f"{base-URL}/statons/bycountry/{pays} " 
+        url=f"{base_URL}/stations/bycountry/{pays} " 
         params={
             "limit":limite,
             "order":"clickcount",
-            "reverse":"true"
-            "hidebroken:"true"
+            "reverse":"true",
+            "hidebroken":"true"
         }
         reponse=requests.get(url,params=params,headers=HEADERS,timeout=10)
-        if reponse.status-code==200:
+        if reponse.status_code==200:
             return reponse.json()
             return[]
-    except request.exceptations.RequestExceptation:
+    except requests.exceptions.RequestException:
         return[]
-def top stations(limite=20):
+def top_stations(limite=20):
     try:
-        url=f"{base-URL}/stations/topclick/{limite}"
+        url=f"{base_url}/stations/topclick/{limite}"
         reponse=requests.get(url,headers=HEADERS,timeout=10)
-        if reponse.status-code==200:
+        if reponse.status_code==200:
             return reponse.json()
         return[]
-    except requests.expectations.requestExpectations:
+    except requests.exceptions.RequestException:
         return[]
-def liste-pays():
+def liste_pays():
     try:
-        url=f"{base-URL}/countries"
+        url=f"{base_url}/countries"
         reponse=requests.get(url,headers=HEADERS,timeout=10)
-        if reponse.status-code==200:
+        if reponse.status_code==200:
             data=reponse.json()
-            return sorted()
+            return sorted(
+                [p for p in data if p.get("stationcount",0)>5],
+                key=lambda x:x.get("name","")
+            )
             return[]
-    except requests.expectations.RequestExceptation:
+    except requests.exceptions.RequestException:
         return[]
         
 
